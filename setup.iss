@@ -1,6 +1,6 @@
 [Setup]
 AppName=ZombieRool Launcher
-AppVersion=1.7.1
+AppVersion=1.7.2
 AppPublisher=Cryo
 DefaultDirName={localappdata}\Programs\ZombieRool Launcher
 DefaultGroupName=ZombieRool
