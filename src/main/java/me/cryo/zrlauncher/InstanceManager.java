@@ -49,9 +49,10 @@ public final class InstanceManager {
     private static final Pattern GITHUB_ASSET = Pattern.compile("github\\.com/([^/]+)/([^/]+)/releases/download/([^/]+)/([^?#]+)");
     private static final Pattern GITHUB_REPO = Pattern.compile("github\\.com/([^/]+)/([^/#?]+)/?$");
 
-    private static final long MAX_DOWNLOAD = 1024L * 1024L * 1024L;
-    private static final long MAX_ZIP_ENTRY = 512L * 1024L * 1024L;
-    private static final int MAX_ZIP_ENTRIES = 20000;
+    private static final long MAX_DOWNLOAD = 2L * 1024L * 1024L * 1024L;
+    private static final long MAX_ZIP_EXPANDED = 8L * 1024L * 1024L * 1024L;
+    private static final long MAX_ZIP_ENTRY = 1024L * 1024L * 1024L;
+    private static final int MAX_ZIP_ENTRIES = 65536;
     private static final Set<String> ALLOWED_HOSTS = Set.of(
             "api.modrinth.com", "cdn.modrinth.com",
             "github.com", "api.github.com", "raw.githubusercontent.com",
@@ -1186,7 +1187,7 @@ public final class InstanceManager {
                         while ((n = zis.read(buf)) > 0) {
                             written += n;
                             total += n;
-                            if (written > MAX_ZIP_ENTRY || total > MAX_DOWNLOAD) {
+                            if (written > MAX_ZIP_ENTRY || total > MAX_ZIP_EXPANDED) {
                                 throw new IOException(french ? "Archive trop grosse." : "Archive is too large.");
                             }
                             fos.write(buf, 0, n);
